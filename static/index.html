@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>도장 전에 — 전세 계약서 위험 분석</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Pretendard-Regular&family=Noto+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F4F2ED;
+    --panel:#EAE7DF;
+    --panel-2:#EFEDE6;
+    --ink:#2C2B27;
+    --line-art:#39382F;
+    --muted:#928C7B;
+    --card:#FBFAF7;
+    --border:#DCD8CC;
+
+    --indigo:#3E5278;
+    --indigo-bg:#E4E8F0;
+    --sage:#5C7256;
+    --sage-bg:#E6EBE0;
+    --rust:#B0573C;
+    --rust-bg:#F3E1D9;
+    --ochre:#AD8636;
+    --ochre-bg:#F2E9D3;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family:'Pretendard-Regular','Noto Sans KR',sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.65;
+  }
+  .wrap{max-width:1040px;margin:0 auto;padding:0 24px;}
+
+  header{
+    padding:22px 0;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+  }
+  .logo{
+    font-family:'Gowun Dodum',sans-serif;
+    font-size:17px;
+    color:var(--ink);
+    display:flex;
+    align-items:center;
+    gap:8px;
+    letter-spacing:0.01em;
+  }
+  .logo svg{width:20px;height:20px;color:var(--sage);}
+  nav{display:flex;align-items:center;gap:26px;font-size:13px;color:var(--muted);}
+  nav a{color:var(--muted);text-decoration:none;}
+  .nav-cta{
+    background:var(--ink);
+    color:var(--bg);
+    padding:9px 18px;
+    border-radius:20px;
+    font-size:13px;
+  }
+
+  /* ===== mood grid hero ===== */
+  .hero-left h1{
+    font-family:'Gowun Dodum',sans-serif;
+    font-weight:400;
+    font-size:28px;
+    line-height:1.5;
+    margin:0 0 28px;
+    color:var(--ink);
+  }
+  .hero-left h1 .accent{color:var(--indigo);}
+
+  .grid{
+    position:relative;
+    height:330px;
+    margin:0 0 8px;
+  }
+  .float-icon{
+    position:absolute;
+    color:var(--indigo);
+    opacity:0.9;
+  }
+  .float-icon svg{display:block;width:100%;height:100%;}
+  .float-icon.f1{top:6%;left:6%;width:58px;height:58px;animation:drift 7s ease-in-out infinite;}
+  .float-icon.f2{top:2%;left:34%;width:70px;height:70px;animation:drift 8.5s ease-in-out infinite .4s;}
+  .float-icon.f3{top:14%;right:10%;width:80px;height:80px;animation:drift 9s ease-in-out infinite .8s;}
+  .float-icon.f4{top:46%;left:18%;width:64px;height:64px;animation:drift 7.5s ease-in-out infinite .2s;}
+  .float-icon.f5{top:54%;right:26%;width:56px;height:56px;animation:drift 8s ease-in-out infinite .6s;}
+  .float-icon.f6{top:60%;left:46%;width:48px;height:48px;animation:drift 6.5s ease-in-out infinite 1s;}
+  .float-icon.f7{top:78%;left:8%;width:52px;height:52px;animation:drift 7.8s ease-in-out infinite .3s;}
+  .float-icon.f8{top:74%;right:8%;width:60px;height:60px;animation:drift 9.5s ease-in-out infinite .7s;}
+  .float-icon.f9{top:30%;left:42%;width:54px;height:54px;animation:drift 8.2s ease-in-out infinite .5s;}
+  .float-icon.f10{top:88%;left:38%;width:46px;height:46px;animation:drift 7.2s ease-in-out infinite .9s;}
+
+  @keyframes drift{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-10px);}
+  }
+
+  /* ===== upload card ===== */
+  .upload-card{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:18px;
+    padding:30px;
+    max-width:680px;
+    margin:0 auto;
+  }
+  .upload-card h2{
+    font-family:'Gowun Dodum',sans-serif;
+    font-weight:400;
+    font-size:19px;
+    margin:0 0 6px;
+    text-align:left;
+  }
+  .upload-card .sub{
+    text-align:left;
+    font-size:13.5px;
+    color:var(--muted);
+    margin:0 0 24px;
+  }
+
+  .upload-group{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+    margin-bottom:18px;
+  }
+  .upload-slot{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    border:1.5px solid var(--indigo);
+    border-radius:14px;
+    padding:18px 8px;
+    cursor:pointer;
+    background:var(--panel-2);
+    min-height:64px;
+    transition:background .15s ease, border-color .15s ease;
+  }
+  .upload-slot:hover{background:var(--indigo-bg);border-color:var(--indigo);}
+  .upload-slot.selected{background:var(--indigo-bg);border-width:2px;}
+  .upload-slot svg{width:20px;height:20px;color:var(--indigo);}
+  .upload-slot-label{font-size:12.5px;color:var(--ink);text-align:center;}
+  .date-slot{cursor:default;border:1.5px solid var(--indigo);}
+  .date-slot:hover{background:var(--panel-2);}
+  .upload-slot-date-label{font-size:11px;color:var(--muted);}
+  .date-slot input[type="date"], .date-slot input[type="number"]{
+    border:none;background:transparent;font-size:13px;color:var(--ink);font-family:inherit;width:90%;text-align:center;
+  }
+
+  .hero-ctas{display:flex;gap:10px;justify-content:flex-start;margin-bottom:14px;flex-wrap:wrap;}
+  .btn-primary{
+    background:var(--indigo);
+    color:#fff;
+    border:none;
+    padding:13px 26px;
+    font-size:14.5px;
+    border-radius:24px;
+    cursor:pointer;
+  }
+  .btn-secondary{
+    background:transparent;
+    color:var(--ink);
+    border:1px solid var(--border);
+    padding:13px 22px;
+    font-size:14.5px;
+    border-radius:24px;
+    cursor:pointer;
+  }
+  #upload-status{font-size:13px;color:var(--indigo);text-align:left;margin:0 0 6px;min-height:18px;}
+  .trust-row{display:flex;gap:18px;font-size:12px;color:var(--muted);justify-content:flex-start;flex-wrap:wrap;margin-top:10px;}
+  .trust-row span{display:flex;align-items:center;gap:6px;}
+  .trust-row .pip{width:5px;height:5px;border-radius:50%;background:var(--sage);}
+
+  /* ===== sections ===== */
+  .section{padding:54px 0;border-top:1px solid var(--border);}
+  .section-head{max-width:560px;margin:0 auto 36px;text-align:center;}
+  .section-eyebrow{
+    font-size:11.5px;letter-spacing:0.12em;color:var(--muted);
+    text-transform:uppercase;margin:0 0 10px;
+  }
+  h2.section-title{
+    font-family:'Gowun Dodum',sans-serif;
+    font-weight:400;
+    font-size:23px;
+    margin:0 0 10px;
+  }
+  .section-desc{color:var(--muted);font-size:14px;margin:0;}
+
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+  .step{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:16px;
+    padding:22px;
+  }
+  .step svg{width:24px;height:24px;color:var(--sage);margin-bottom:14px;}
+  .step h3{font-size:15px;font-weight:600;margin:0 0 8px;}
+  .step p{font-size:13.5px;color:var(--muted);margin:0;}
+
+  /* report */
+  .report-card{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:18px;
+    padding:26px;
+    max-width:680px;
+    margin:0 auto;
+  }
+  .score-panel{
+    display:flex;align-items:center;gap:18px;
+    margin-bottom:20px;padding-bottom:20px;
+    border-bottom:1px solid var(--border);
+  }
+  .score-circle{
+    width:72px;height:72px;border-radius:50%;
+    border:2px solid var(--rust);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    background:var(--rust-bg);
+    flex-shrink:0;
+  }
+  .score-circle .num{font-family:'Gowun Dodum',sans-serif;font-size:20px;color:var(--rust);}
+  .score-circle .lbl{font-size:10px;color:var(--rust);}
+  .score-text h3{margin:0 0 4px;font-size:15.5px;font-weight:600;}
+  .score-text p{margin:0;font-size:13.5px;color:var(--muted);}
+
+  .report-row{
+    display:flex;gap:14px;align-items:flex-start;
+    padding:14px 0;
+    border-bottom:1px solid var(--border);
+  }
+  .report-row:last-child{border-bottom:none;}
+  .badge{
+    flex-shrink:0;width:68px;text-align:center;
+    font-size:12px;font-weight:500;
+    padding:5px 0;border-radius:20px;
+  }
+  .badge.danger{background:var(--rust-bg);color:var(--rust);}
+  .badge.warn{background:var(--ochre-bg);color:var(--ochre);}
+  .badge.safe{background:var(--sage-bg);color:var(--sage);}
+
+  /* ===== 우하단 집 캐릭터 + 챗봇 팝업 ===== */
+  .chat-launcher{
+    position:fixed;
+    right:24px;
+    bottom:24px;
+    width:60px;height:60px;
+    border-radius:50%;
+    background:var(--indigo);
+    border:none;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    box-shadow:0 10px 24px -8px rgba(62,82,120,.5);
+    z-index:50;
+    animation:bob 3.2s ease-in-out infinite;
+  }
+  .chat-launcher svg{width:30px;height:30px;color:#fff;}
+  .chat-launcher .ping{
+    position:absolute;
+    top:-2px;right:-2px;
+    width:14px;height:14px;
+    border-radius:50%;
+    background:var(--rust);
+    border:2px solid var(--bg);
+  }
+  @keyframes bob{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-6px);}
+  }
+
+  .chat-popup{
+    position:fixed;
+    right:24px;
+    bottom:96px;
+    width:340px;
+    max-width:calc(100vw - 48px);
+    height:460px;
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:18px;
+    box-shadow:0 20px 50px -20px rgba(31,27,46,.35);
+    display:none;
+    flex-direction:column;
+    padding:18px;
+    z-index:50;
+  }
+  .chat-popup.open{display:flex;}
+  .chat-popup-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;}
+  .chat-popup-head h3{
+    font-family:'Gowun Dodum',sans-serif;
+    font-weight:400;
+    font-size:16px;
+    margin:0;
+  }
+  .chat-close{background:none;border:none;cursor:pointer;color:var(--muted);font-size:18px;line-height:1;padding:4px;}
+  .chat-sub{font-size:12px;color:var(--muted);margin:0 0 12px;}
+  .chat-messages{
+    flex:1;
+    overflow-y:auto;
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+    margin-bottom:12px;
+    padding-right:4px;
+  }
+  .chat-msg{
+    max-width:88%;
+    font-size:13.5px;
+    line-height:1.6;
+    padding:10px 13px;
+    border-radius:14px;
+  }
+  .chat-msg.user{
+    align-self:flex-end;
+    background:var(--indigo);
+    color:#fff;
+    border-bottom-right-radius:4px;
+  }
+  .chat-msg.bot{
+    align-self:flex-start;
+    background:var(--panel-2);
+    color:var(--ink);
+    border-bottom-left-radius:4px;
+  }
+  .chat-msg.bot.placeholder{color:var(--muted);}
+  .chat-input-row{display:flex;gap:8px;}
+  .chat-input-row input{
+    flex:1;
+    border:1px solid var(--border);
+    border-radius:20px;
+    padding:10px 16px;
+    font-size:13.5px;
+    font-family:inherit;
+    background:var(--panel-2);
+    color:var(--ink);
+  }
+  .chat-input-row input:focus{outline:1.5px solid var(--indigo);}
+  .chat-send{
+    background:var(--indigo);
+    color:#fff;
+    border:none;
+    border-radius:50%;
+    width:38px;height:38px;
+    flex-shrink:0;
+    cursor:pointer;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .chat-send svg{width:16px;height:16px;}
+
+  @media (max-width:520px){
+    .chat-popup{right:12px;left:12px;width:auto;bottom:88px;}
+    .chat-launcher{right:16px;bottom:16px;}
+  }
+
+  .report-row h4{margin:0 0 4px;font-size:14.5px;font-weight:600;}
+  .report-row p{margin:0;font-size:13.5px;color:var(--muted);}
+
+  .rec-card{
+    background:var(--indigo-bg);
+    border:1px solid var(--indigo);
+    border-radius:18px;
+    padding:24px 26px;
+    max-width:680px;
+    margin:18px auto 0;
+  }
+  .rec-title{
+    font-family:'Gowun Dodum',sans-serif;
+    font-weight:400;
+    font-size:16.5px;
+    margin:0 0 4px;
+    color:var(--indigo);
+  }
+  .rec-sub{font-size:13px;color:var(--muted);margin:0 0 16px;}
+  .rec-row{padding:12px 0;border-top:1px solid #D6DCE8;}
+  .rec-row:first-of-type{border-top:none;padding-top:0;}
+  .rec-row h4{margin:0 0 4px;font-size:14px;font-weight:600;color:var(--ink);}
+  .rec-row p{margin:0;font-size:13px;color:var(--muted);}
+  .rec-empty{font-size:13.5px;color:var(--sage);}
+
+  footer{
+    border-top:1px solid var(--border);
+    padding:30px 0;
+    font-size:12.5px;
+    color:var(--muted);
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:8px;
+  }
+
+  @media (max-width:760px){
+    .grid{height:220px;}
+    .float-icon{transform:scale(0.75);}
+    .steps{grid-template-columns:1fr;}
+    .upload-group{grid-template-columns:1fr;}
+    .hero-left h1{font-size:22px;}
+  }.hero-layout{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:36px;
+    align-items:center;
+    padding:36px 0 8px;
+  }
+  .hero-left .grid{height:400px;margin:0;}
+  .hero-right .upload-card{margin:0;max-width:none;}
+
+  @media (max-width:880px){
+    .hero-layout{grid-template-columns:1fr;}
+    .hero-left .grid{height:260px;}
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header>
+    <div class="logo">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+      도장 전에
+    </div>
+    <!-- <nav>
+      <a href="#how">이용 방법</a>
+      <a href="#report">분석 리포트</a>
+      <a href="#" class="nav-cta">검사 시작하기</a>
+    </nav> -->
+  </header>
+</div>
+
+<div class="wrap hero-layout">
+<div class="hero-left">
+  <h1>도장 찍기 전, <span class="accent">계약서</span>와 <span class="accent">등기부등본</span>을<br>함께 살펴봐요</h1>
+
+  <div class="grid">
+    <div class="float-icon f1" title="등기부등본 — 소유자 확인">
+      <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="24" cy="24" r="10"/>
+        <path d="M31 31 L52 52 M44 44 L52 44 M48 48 L52 52"/>
+      </svg>
+    </div>
+    <div class="float-icon f2" title="안전한 우리 집">
+      <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M10 30 L32 12 L54 30"/>
+        <path d="M16 28 V52 H48 V28"/>
+        <path d="M27 52 V38 H37 V52"/>
+      </svg>
+    </div>
+    <div class="float-icon f3" title="계약서 검토">
+      <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="16" y="8" width="32" height="44" rx="2"/>
+        <path d="M23 20h18M23 28h18M23 36h10"/>
+        <circle cx="44" cy="46" r="9"/>
+        <path d="M50 52 L58 60"/>
+      </svg>
+    </div>
+    <div class="float-icon f4" title="선순위 채권 — 저울질">
+      <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M32 10v40M18 50h28"/>
+        <path d="M10 22 L32 14 L54 22"/>
+        <path d="M10 22l-5 14a8 8 0 0 0 10 0z"/>
+        <path d="M54 22l-5 14a8 8 0 0 0 10 0z"/>
+      </svg>
+    </div>
+    <div class="float-icon f5" title="대항력 — 날짜 싸움">
+      <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="10" y="14" width="44" height="38" rx="3"/>
+        <path d="M10 24h44"/>
+        <path d="M20 9v8M44 9v8"/>
+        <circle cx="32" cy="38" r="5"/>
+      </svg>
+    </div>
+    <div class="float-icon f7" title="수리비·관리비 책임">
+      <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M22 14 L40 32 L30 42 L12 24 Z"/>
+        <path d="M34 18 L46 6 M30 22 L26 18"/>
+        <path d="M14 38 L8 52 L22 46 Z"/>
+      </svg>
+    </div>
+    <div class="float-icon f8" title="검토 완료">
+      <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="32" cy="32" r="22"/>
+        <path d="M22 33 L29 40 L43 24"/>
+      </svg>
+    </div>
+    <div class="float-icon f9" title="도장 — 신중하게 찍기">
+      <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="24" y="6" width="16" height="16" rx="2"/>
+        <path d="M26 22 L20 34 H44 L38 22 Z"/>
+        <ellipse cx="32" cy="46" rx="18" ry="8"/>
+        <path d="M24 46 a8 5 0 0 1 16 0"/>
+      </svg>
+    </div>
+    <div class="float-icon f10" title="보증금">
+      <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <ellipse cx="32" cy="44" rx="18" ry="7"/>
+        <path d="M14 44 V34 a18 7 0 0 0 36 0 V44"/>
+        <ellipse cx="32" cy="34" rx="18" ry="7"/>
+        <path d="M27 34 h10 M32 30 v8"/>
+      </svg>
+    </div>
+  </div>
+</div>
+
+<div class="hero-right">
+  <div class="upload-card">
+    <h2>계약서와 등기부등본을 올려주세요</h2>
+    <p class="sub">사진 두 장과 전입신고 예정일이면 6가지 항목을 한 번에 검사해드려요</p>
+
+    <div class="upload-group">
+      <label class="upload-slot">
+        <input type="file" id="contract-input" accept="image/*,application/pdf" style="display:none;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="3" width="14" height="18" rx="1.5"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
+        <span class="upload-slot-label" id="contract-label">계약서 사진</span>
+      </label>
+      <label class="upload-slot">
+        <input type="file" id="registry-input" accept="image/*,application/pdf" style="display:none;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="1.5"/><path d="M8 9h8M8 13h8M8 17h4"/></svg>
+        <span class="upload-slot-label" id="registry-label">등기부등본 사진</span>
+      </label>
+      <label class="upload-slot date-slot">
+        <span class="upload-slot-date-label">전입신고 예정일</span>
+        <input type="date" id="move-in-input">
+      </label>
+      <label class="upload-slot date-slot">
+        <span class="upload-slot-date-label">매매시세 (선택, 원)</span>
+        <input type="number" id="market-price-input" placeholder="예: 350000000" inputmode="numeric">
+      </label>
+    </div>
+
+    <div class="hero-ctas">
+      <button class="btn-primary" id="upload-btn">6가지 항목 검사하기</button>
+      <button class="btn-secondary">샘플 리포트 보기</button>
+    </div>
+    <p id="upload-status"></p>
+
+    <div class="trust-row">
+      <span><span class="pip"></span>HUG 가이드라인 기반</span>
+      <span><span class="pip"></span>업로드 즉시 삭제</span>
+      <span><span class="pip"></span>1차 점검용, 법률 자문 아님</span>
+    </div>
+  </div>
+</div>
+</div>
+
+<div class="wrap">
+  <section class="section" id="how">
+    <div class="section-head">
+      <p class="section-eyebrow">이용 방법</p>
+      <h2 class="section-title">세 단계면 끝나요</h2>
+      <p class="section-desc">계약서만으로는 알 수 없는 부분까지, 등기부등본과 교차 확인해서 보여드려요.</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 16v-5M12 8h.01"/><circle cx="12" cy="12" r="9"/></svg>
+        <h3>계약서 + 등기부등본 업로드</h3>
+        <p>두 문서를 같이 올리면 인적사항·채권 정보까지 교차 확인할 수 있어요.</p>
+      </div>
+      <div class="step">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+        <h3>전입신고 예정일 입력</h3>
+        <p>대항력은 전입신고 다음 날 0시에 생겨요. 근저당권 설정일과 비교해드려요.</p>
+      </div>
+      <div class="step">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="6"/><path d="M19 19l-5-5"/></svg>
+        <h3>4대 항목 리포트 확인</h3>
+        <p>인적사항, 선순위 채권, 날짜 싸움, 수리비·관리비까지 쉬운 말로 정리해드려요.</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="wrap">
+  <section class="section" id="report">
+    <div class="section-head">
+      <p class="section-eyebrow">분석 리포트 미리보기</p>
+      <h2 class="section-title">전세사기 6대 체크리스트</h2>
+      <p class="section-desc">아래는 예시 화면이에요. 직접 업로드하면 실제 분석 결과로 바뀝니다.</p>
+    </div>
+
+    <div class="report-card">
+      <div class="score-panel">
+        <div class="score-circle" id="score-circle">
+          <span class="num" id="score-num">72</span>
+          <span class="lbl" id="score-lbl">위험</span>
+        </div>
+        <div class="score-text">
+          <h3 id="score-title">주의가 필요한 계약이에요</h3>
+          <p id="score-desc">계약서와 등기부등본을 업로드하면 실제 분석 결과로 바뀝니다.</p>
+        </div>
+      </div>
+
+      <div class="report-row">
+        <span class="badge danger">위험</span>
+        <div>
+          <h4>① 등기부등본 인적사항 일치</h4>
+          <p>계약서의 임대인('박○○')과 등기부등본의 실제 소유자('김○○')가 일치하지 않을 수 있어요. 대리 계약이라면 위임장·인감증명서를 꼭 확인하세요.</p>
+        </div>
+      </div>
+      <div class="report-row">
+        <span class="badge warn">확인 필요</span>
+        <div>
+          <h4>② 선순위 채권(융자) 위험</h4>
+          <p>선순위 채권 추정액 약 1억 7천만 원에 보증금 2억 원을 더하면 3억 7천만 원이에요. 집값에 가까울수록 보증금을 못 돌려받을 위험이 커요.</p>
+        </div>
+      </div>
+      <div class="report-row">
+        <span class="badge danger">위험</span>
+        <div>
+          <h4>③ 대항력 확보 날짜 싸움</h4>
+          <p>전입신고 다음 날 0시에 대항력이 생기는데, 그 사이 근저당권이 새로 설정될 위험이 있어요. 잔금일 당일 전입신고와 확정일자를 받는 게 안전해요.</p>
+        </div>
+      </div>
+      <div class="report-row">
+        <span class="badge warn">확인 필요</span>
+        <div>
+          <h4>④ 수리비·관리비 책임 소재</h4>
+          <p>일부만 명시되어 있어요. 명시되지 않은 항목은 분쟁 시 민법 기본 원칙(임대인이 대규모 수선 책임)을 따르니 특약 추가를 요청해보세요.</p>
+        </div>
+      </div>
+      <div class="report-row">
+        <span class="badge warn">확인 필요</span>
+        <div>
+          <h4>⑤ 등기부등본 발급일 확인</h4>
+          <p>등기부등본 발급 후 22일이 지나고 계약했어요. 잔금일 직전에 한 번 더 재발급해서 새로운 근저당권이 없는지 확인하세요.</p>
+        </div>
+      </div>
+      <div class="report-row">
+        <span class="badge danger">위험</span>
+        <div>
+          <h4>⑥ 전세가율 (보증금/매매시세)</h4>
+          <p>전세가율이 86.4%로 80% 기준선을 넘었어요. 통상 깡통전세 위험 구간으로 분류돼요.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="rec-card" id="rec-card">
+      <h3 class="rec-title">이런 문서를 추가로 확인해보세요</h3>
+      <p class="rec-sub">예시 화면이에요. 분석 결과에 따라 추천 문서가 자동으로 바뀝니다.</p>
+      <div class="rec-row">
+        <h4>위임장 + 인감증명서</h4>
+        <p>계약서의 임대인과 등기부등본의 소유자가 일치하지 않아요. 대리인과 계약하는 경우라면 소유자 본인의 위임장과 인감증명서를 꼭 받아두세요.</p>
+      </div>
+      <div class="rec-row">
+        <h4>KB부동산 시세확인서 또는 감정평가서</h4>
+        <p>전세가율을 정확히 계산하려면 공식 시세 자료가 필요해요. KB부동산 시세나 감정평가서를 첨부하면 더 정밀하게 분석할 수 있어요.</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="wrap">
+  <footer>
+    <span>도장 전에 — 전세 계약서 위험 분석 데모</span>
+    <span>본 서비스는 법률 자문을 대체하지 않습니다</span>
+  </footer>
+</div>
+
+<button class="chat-launcher" id="chat-launcher" aria-label="챗봇 열기">
+  <span class="ping"></span>
+  <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M10 30 L32 12 L54 30"/>
+    <path d="M16 28 V52 H48 V28"/>
+    <path d="M27 52 V38 H37 V52"/>
+  </svg>
+</button>
+
+<div class="chat-popup" id="chat-popup">
+  <div class="chat-popup-head">
+    <h3>더 궁금한 점이 있나요?</h3>
+    <button class="chat-close" id="chat-close" aria-label="닫기">✕</button>
+  </div>
+  <p class="chat-sub">분석 결과를 바탕으로 추가 질문에 답해드려요</p>
+  <div class="chat-messages" id="chat-messages">
+    <div class="chat-msg bot placeholder">먼저 계약서와 등기부등본을 분석해주시면, 그 결과를 참고해서 답변해드릴 수 있어요. 예: "이 정도 채권이면 진짜 위험한 거예요?"</div>
+  </div>
+  <div class="chat-input-row">
+    <input type="text" id="chat-input" placeholder="궁금한 점을 입력해보세요" disabled>
+    <button class="chat-send" id="chat-send" disabled aria-label="전송">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 L11 13"/><path d="M22 2 L15 22 L11 13 L2 9 Z"/></svg>
+    </button>
+  </div>
+</div>
+
+<script>
+const API_BASE = "http://localhost:5000"; // 배포 시 실제 백엔드 주소로 변경
+
+const contractInput = document.getElementById("contract-input");
+const registryInput = document.getElementById("registry-input");
+const moveInInput = document.getElementById("move-in-input");
+const marketPriceInput = document.getElementById("market-price-input");
+const status = document.getElementById("upload-status");
+
+//document.querySelectorAll(".upload-slot")[0].addEventListener("click", () => contractInput.click());
+//document.querySelectorAll(".upload-slot")[1].addEventListener("click", () => registryInput.click());
+
+contractInput.addEventListener("change", () => {
+  if (contractInput.files[0]) {
+    document.getElementById("contract-label").textContent = "✓ " + contractInput.files[0].name;
+    document.querySelectorAll(".upload-slot")[0].classList.add("selected");
+  }
+});
+registryInput.addEventListener("change", () => {
+  if (registryInput.files[0]) {
+    document.getElementById("registry-label").textContent = "✓ " + registryInput.files[0].name;
+    document.querySelectorAll(".upload-slot")[1].classList.add("selected");
+  }
+});
+
+document.getElementById("upload-btn").addEventListener("click", async () => {
+  if (!contractInput.files[0] || !registryInput.files[0]) {
+    status.textContent = "계약서와 등기부등본 사진을 모두 올려주세요.";
+    return;
+  }
+  status.textContent = "계약서와 등기부등본을 교차 분석하는 중이에요...";
+
+  const formData = new FormData();
+  formData.append("contract", contractInput.files[0]);
+  formData.append("registry", registryInput.files[0]);
+  if (moveInInput.value) formData.append("move_in_date", moveInInput.value);
+  if (marketPriceInput.value) formData.append("market_price", marketPriceInput.value);
+
+  try {
+    const res = await fetch(`${API_BASE}/api/analyze`, { method: "POST", body: formData });
+    if (!res.ok) throw new Error("분석 요청 실패");
+    const data = await res.json();
+    renderReport(data);
+    lastAnalysisContext = data;
+    enableChat();
+    chatPopupAutoOpen();
+    status.textContent = "분석이 끝났어요. 아래 리포트를 확인하세요.";
+    document.getElementById("report").scrollIntoView({ behavior: "smooth" });
+  } catch (err) {
+    status.textContent = "분석 중 오류가 발생했어요. 백엔드 서버가 실행 중인지 확인해주세요.";
+  }
+});
+
+const BADGE_LABEL = { danger: "위험", warn: "확인 필요", safe: "안전" };
+const TITLE_PREFIX = { identity: "①", lien: "②", date_priority: "③", repair: "④", freshness: "⑤", jeonse_ratio: "⑥" };
+
+function renderReport(data) {
+  const card = document.querySelector(".report-card");
+  const colorVar = { danger: "rust", warn: "ochre", safe: "sage" }[data.score_level];
+
+  let rowsHtml = "";
+  data.checks.forEach(c => {
+    rowsHtml += `
+      <div class="report-row">
+        <span class="badge ${c.level}">${BADGE_LABEL[c.level]}</span>
+        <div>
+          <h4>${TITLE_PREFIX[c.id] || ""} ${c.title}</h4>
+          <p>${c.explanation}</p>
+        </div>
+      </div>`;
+  });
+
+  card.innerHTML = `
+    <div class="score-panel">
+      <div class="score-circle" style="border-color:var(--${colorVar});background:var(--${colorVar}-bg);">
+        <span class="num" style="color:var(--${colorVar});">${data.score}</span>
+        <span class="lbl" style="color:var(--${colorVar});">${BADGE_LABEL[data.score_level]}</span>
+      </div>
+      <div class="score-text">
+        <h3>분석이 완료됐어요</h3>
+        <p>6개 항목 중 ${data.checks.filter(c => c.level !== "safe").length}개에서 확인이 필요해요.</p>
+      </div>
+    </div>
+    ${rowsHtml}
+  `;
+
+  renderRecommendations(data.recommendations || []);
+}
+
+function renderRecommendations(recs) {
+  const recCard = document.getElementById("rec-card");
+  if (!recs.length) {
+    recCard.innerHTML = `
+      <h3 class="rec-title">추가로 받아볼 문서</h3>
+      <p class="rec-empty">현재 분석 결과로는 추가로 요청할 문서가 따로 없어요. 6가지 항목이 모두 양호하게 확인됐어요.</p>
+    `;
+    return;
+  }
+
+  let rowsHtml = "";
+  recs.forEach(r => {
+    rowsHtml += `
+      <div class="rec-row">
+        <h4>${r.title}</h4>
+        <p>${r.reason}</p>
+      </div>`;
+  });
+
+  recCard.innerHTML = `
+    <h3 class="rec-title">이런 문서를 추가로 확인해보세요</h3>
+    <p class="rec-sub">분석 결과를 토대로 자동 추천된 문서예요. 임대인이나 중개사에게 요청해보세요.</p>
+    ${rowsHtml}
+  `;
+}
+
+/* ===== 챗봇 ===== */
+let lastAnalysisContext = null;
+let chatHistory = [];
+
+const chatMessages = document.getElementById("chat-messages");
+const chatInput = document.getElementById("chat-input");
+const chatSend = document.getElementById("chat-send");
+
+function enableChat() {
+  chatInput.disabled = false;
+  chatSend.disabled = false;
+  chatInput.placeholder = "예: 이 정도 채권이면 진짜 위험한 거예요?";
+  chatMessages.innerHTML = `<div class="chat-msg bot">분석이 끝났어요. 결과에 대해 더 궁금한 점을 물어보세요.</div>`;
+}
+
+function appendMessage(role, text) {
+  const div = document.createElement("div");
+  div.className = `chat-msg ${role === "user" ? "user" : "bot"}`;
+  div.textContent = text;
+  chatMessages.appendChild(div);
+  chatMessages.scrollTop = chatMessages.scrollHeight;
+  return div;
+}
+
+async function sendChatMessage() {
+  const question = chatInput.value.trim();
+  if (!question || !lastAnalysisContext) return;
+
+  appendMessage("user", question);
+  chatHistory.push({ role: "user", content: question });
+  chatInput.value = "";
+  chatInput.disabled = true;
+  chatSend.disabled = true;
+
+  const loadingMsg = appendMessage("bot", "답변을 정리하는 중이에요...");
+
+  try {
+    const res = await fetch(`${API_BASE}/api/chat`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        question,
+        context: lastAnalysisContext,
+        history: chatHistory.slice(0, -1),
+      }),
+    });
+    if (!res.ok) throw new Error("챗봇 요청 실패");
+    const data = await res.json();
+    loadingMsg.textContent = data.answer;
+    chatHistory.push({ role: "assistant", content: data.answer });
+  } catch (err) {
+    loadingMsg.textContent = "답변을 가져오지 못했어요. 백엔드 서버가 실행 중인지 확인해주세요.";
+  } finally {
+    chatInput.disabled = false;
+    chatSend.disabled = false;
+    chatInput.focus();
+  }
+}
+
+chatSend.addEventListener("click", sendChatMessage);
+chatInput.addEventListener("keydown", (e) => {
+  if (e.key === "Enter") sendChatMessage();
+});
+
+const chatLauncher = document.getElementById("chat-launcher");
+const chatPopup = document.getElementById("chat-popup");
+const chatClose = document.getElementById("chat-close");
+
+chatLauncher.addEventListener("click", () => {
+  chatPopup.classList.toggle("open");
+  if (chatPopup.classList.contains("open") && !chatInput.disabled) chatInput.focus();
+});
+chatClose.addEventListener("click", () => chatPopup.classList.remove("open"));
+
+function chatPopupAutoOpen() {
+  chatPopup.classList.add("open");
+}
+</script>
+
+</body>
+</html>

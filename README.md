@@ -84,8 +84,8 @@ python app.py
 ```
 
 ### 4. 접속
-브라우저에서 `https://before-dojang.onrender.com/` 접속
-
+로컬 실행: http://localhost:5000
+배포 서비스: https://before-dojang.onrender.com
 ---
 
 ## 사용 방법

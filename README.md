@@ -84,7 +84,7 @@ python app.py
 ```
 
 ### 4. 접속
-브라우저에서 `http://localhost:5000` 접속
+브라우저에서 `https://before-dojang.onrender.com/` 접속
 
 ---
 
